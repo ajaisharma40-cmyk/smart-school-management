@@ -1,0 +1,63 @@
+from pathlib import Path
+
+html = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b3d">
+<title>Vidya Niketan Public School</title>
+<style>
+:root{--glass:rgba(255,255,255,.10);--line:rgba(255,255,255,.20);--text:#f7f9ff;--muted:#cbd5ee;--cyan:#8be4ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 15% 15%,#284d80 0,transparent 34%),radial-gradient(circle at 85% 35%,#543b82 0,transparent 32%),linear-gradient(135deg,#08152f,#101b3d 55%,#17122f);min-height:100vh}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 7%;background:rgba(7,15,35,.72);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:3px}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:var(--text);text-decoration:none;font-size:14px}nav a:hover{color:var(--cyan)}
+main{padding:65px 7% 75px}.hero{max-width:900px;padding:36px 0 55px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2.5px;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(42px,8vw,76px);line-height:1.02;letter-spacing:-2px;margin:18px 0}
+.hero p{max-width:650px;color:var(--muted);font-size:17px;line-height:1.75}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{display:inline-block;text-decoration:none;padding:13px 19px;border-radius:14px;font-weight:750;background:linear-gradient(135deg,#8be4ff,#b6f2ff);color:#09203a}.btn.secondary{background:var(--glass);border:1px solid var(--line);color:var(--text)}
+.section-title{font-size:28px;margin:15px 0 20px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{padding:24px;border-radius:22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:0 16px 45px #0002}
+.card .symbol{font-size:25px}.card h3{margin:13px 0 8px}.card p{margin:0;color:var(--muted);line-height:1.65}
+.notice{margin-top:28px;padding:22px;border-radius:20px;background:linear-gradient(120deg,rgba(139,228,255,.16),rgba(255,255,255,.06));border:1px solid var(--line);color:var(--muted)}
+footer{padding:28px 7%;border-top:1px solid var(--line);background:#050d20aa;color:var(--muted);line-height:1.8}
+footer strong{color:var(--text)}.contact{color:var(--cyan);text-decoration:none}
+@media(max-width:620px){header{padding:15px 5%;align-items:flex-start;flex-direction:column}nav{gap:14px}main{padding:40px 5% 55px}.hero{padding:20px 0 42px}h1{letter-spacing:-1.5px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">VIDYA NIKETAN PUBLIC SCHOOL<small>Learning • Character • Excellence</small></div>
+  <nav aria-label="Main navigation"><a href="#about">About</a><a href="#academics">Academics</a><a href="#values">Our Values</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">Welcome to our school</div>
+    <h1>Learn today.<br>Lead tomorrow.</h1>
+    <p>A welcoming place to discover talents, build confidence and develop the knowledge and values needed for a bright future.</p>
+    <div class="actions"><a class="btn" href="#contact">Contact the School</a><a class="btn secondary" href="#academics">Explore Academics</a></div>
+  </section>
+  <section id="about">
+    <h2 class="section-title">A place to grow</h2>
+    <div class="cards">
+      <article class="card"><div class="symbol">📚</div><h3>Learning first</h3><p>Encouraging curiosity, understanding and a lifelong love of learning.</p></article>
+      <article class="card" id="academics"><div class="symbol">🎓</div><h3>Classes</h3><p>Academic journey from LKG and UKG through Classes 1 to 8.</p></article>
+      <article class="card" id="values"><div class="symbol">🌱</div><h3>Good values</h3><p>Building respect, responsibility, confidence and kindness every day.</p></article>
+    </div>
+    <div class="notice"><strong>From the Principal</strong><br>Principal: Varuviksh Sukla</div>
+  </section>
+</main>
+<footer id="contact">
+  <strong>Vidya Niketan Public School</strong><br>
+  Principal: Varuviksh Sukla<br>
+  Phone: <a class="contact" href="tel:+916388876590">+91 63888 76590</a><br>
+  © <span id="year">2026</span> Vidya Niketan Public School
+</footer>
+</body>
+</html>
+"""
+path = Path("/mnt/data/index.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created: {path} ({path.stat().st_size} bytes)")
